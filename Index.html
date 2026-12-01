@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A7F92"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Acolher">
+<title>Acolher – apoio emocional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F2;--surface:#FFFFFF;--ink:#1E2B38;--muted:#52606D;--accent:#2F6F7A;--accent-ink:#FFFFFF;--line:#CFDAD8;--alert:#9B2C2C;--alert-bg:#FBECEA;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141E27;--surface:#1D2A36;--ink:#E7EEF0;--muted:#A5B3BD;--accent:#7FC4CE;--accent-ink:#0F1A22;--line:#2E3F4D;--alert:#F2A7A0;--alert-bg:#3A2224;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141E27;--surface:#1D2A36;--ink:#E7EEF0;--muted:#A5B3BD;--accent:#7FC4CE;--accent-ink:#0F1A22;--line:#2E3F4D;--alert:#F2A7A0;--alert-bg:#3A2224;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(800px 420px at 90% -5%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 65%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:20px 20px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:36px}
+.brand{font-weight:700;font-size:20px;letter-spacing:.01em}
+button,a.btn{font:inherit;cursor:pointer}
+.sos{background:var(--alert-bg);color:var(--alert);border:2px solid var(--alert);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+h1{font-size:clamp(30px,7vw,40px);line-height:1.15;margin:0 0 12px;font-weight:700}
+h2{font-size:22px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:62ch}
+.lead{color:var(--muted)}
+.choices{display:grid;gap:10px;margin-top:28px}
+.choice{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;font-size:18px;box-shadow:0 1px 3px rgba(20,40,50,.07);transition:border-color .15s,transform .15s}
+.choice:hover{border-color:var(--accent);transform:translateY(-2px)}.choice.breathe{border-style:dashed}
+.choice small{display:block;color:var(--muted);font-size:15px}
+.choice.crisis{border-color:var(--alert);background:var(--alert-bg)}
+.arrow{color:var(--accent);font-size:22px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.back{background:none;border:none;color:var(--accent);font-weight:700;padding:6px 0;margin-bottom:18px;font-size:17px}
+ul{padding-left:22px;margin:0 0 14px}li{margin-bottom:8px;max-width:62ch}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.card strong{display:block}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;border-radius:12px;padding:14px 20px;border:none;margin:4px 8px 4px 0}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn.alert{background:var(--alert);color:var(--alert-bg)}
+.note{font-size:15px;color:var(--muted);border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
+.warn{background:var(--alert-bg);color:var(--ink);border-left:5px solid var(--alert);border-radius:8px;padding:12px 16px;margin:16px 0}
+.big{font-size:44px;font-weight:700;line-height:1;margin:6px 0}
+.orb-wrap{position:relative;display:grid;place-items:center;height:280px;margin:16px 0}.orb{width:140px;height:140px;border-radius:50%;background:color-mix(in srgb,var(--accent) 38%,transparent);box-shadow:0 0 0 20px color-mix(in srgb,var(--accent) 16%,transparent);animation:br 8s ease-in-out infinite}.orb-text{position:absolute;font-weight:700;font-size:20px}@keyframes br{0%,100%{transform:scale(.7)}50%{transform:scale(1.4)}}
+.bubble{background:var(--surface);border:1.5px solid var(--line);border-radius:18px 18px 18px 4px;padding:14px 18px;box-shadow:0 1px 3px rgba(20,40,50,.07)}.row{display:flex;gap:14px;align-items:flex-end;margin-bottom:24px}.row .bubble{flex:1}.intro{text-align:center;padding-top:8px}.intro .bubble{text-align:left;margin:16px 0 24px;border-radius:18px;min-height:200px}.intro p{margin:0}.avfloat{display:inline-block;animation:fl 5s ease-in-out infinite}.av .eye{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}.sr{position:absolute;left:-9999px}@keyframes fl{50%{transform:translateY(-6px)}}@keyframes bl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.orb,.av .eye,.avfloat,.choice{animation:none}}
+textarea{width:100%;font:inherit;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px;resize:vertical}.card small{color:var(--muted)}
+.tgl{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;font-size:16px;margin-right:8px}
+.choice{animation:up .5s ease backwards}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.mood{display:flex;gap:8px;margin:6px 0 4px}.mood button{flex:1;font-size:30px;line-height:1;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 0;transition:transform .15s,border-color .15s}.mood button:hover,.mood button[aria-pressed=true]{transform:translateY(-3px);border-color:var(--accent)}.mood button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 18%,var(--surface))}
+h1,h2,.brand{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif}
+h1{letter-spacing:-.02em}
+h2::before{content:"";display:inline-block;width:7px;height:22px;border-radius:4px;background:var(--accent);margin-right:10px;vertical-align:-4px}
+body{background:radial-gradient(700px 420px at 95% -5%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 65%),radial-gradient(600px 420px at -5% 105%,color-mix(in srgb,#F4A57A 26%,transparent),transparent 65%),var(--bg);background-attachment:fixed}
+.choice,.card,.mood button{border-radius:20px}
+.choice{box-shadow:0 10px 24px -14px rgba(20,60,70,.35);padding:15px 18px}
+.card{box-shadow:0 10px 24px -16px rgba(20,60,70,.3)}
+.choice::before{content:"";flex:none;width:48px;height:48px;margin-right:14px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.choice>span:first-child{flex:1}.choice small{margin-top:2px}
+.choice[data-k=bebida]::before{content:"🍷"}.choice[data-k=porno]::before{content:"🔒"}.choice[data-k=drogas]::before{content:"💊"}.choice[data-k=apostas]::before{content:"🎲"}.choice[data-k=emocional]::before{content:"🌧️"}.choice[data-k=familia]::before{content:"🤝"}.choice[data-k=conversar]::before{content:"💬"}.choice[data-k=respirar]::before{content:"🌿"}.choice[data-k=diario]::before{content:"📖"}.choice[data-k=rede]::before{content:"📍"}
+.choice[data-k=crise]::before{content:"🆘";background:color-mix(in srgb,var(--alert) 16%,transparent)}
+.btn{border-radius:999px;padding:14px 22px;box-shadow:0 10px 18px -10px color-mix(in srgb,var(--accent) 80%,transparent)}.btn.ghost{box-shadow:none}
+.row .bubble,.intro .bubble{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.avfloat svg,.row .av{filter:drop-shadow(0 10px 16px color-mix(in srgb,var(--accent) 40%,transparent))}
+.warn{border-radius:14px}
+:root{--accent:#0A7F92;--g:linear-gradient(120deg,#08788A,#5B3FD1,#C2397F)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:linear-gradient(120deg,#5EDCEB,#A89BFF,#FF8FB8)}}
+:root[data-theme="dark"]{--g:linear-gradient(120deg,#5EDCEB,#A89BFF,#FF8FB8)}
+body{background:radial-gradient(620px 420px at 100% 0%,rgba(108,92,231,.30),transparent 65%),radial-gradient(560px 420px at 0% 45%,rgba(15,163,177,.24),transparent 65%),radial-gradient(620px 420px at 100% 100%,rgba(255,138,101,.28),transparent 65%),var(--bg);background-attachment:fixed}
+h1{width:fit-content;max-width:100%;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro h1{margin-left:auto;margin-right:auto}
+h2::before{background:var(--g)}
+.btn{background:var(--g);color:var(--accent-ink)}
+.choice::before{background:var(--g)}
+.choice[data-k=bebida]::before{background:linear-gradient(135deg,#FF7E67,#FF4D8D)}.choice[data-k=porno]::before{background:linear-gradient(135deg,#7B61FF,#4D8DFF)}.choice[data-k=drogas]::before{background:linear-gradient(135deg,#FFB347,#FF7E67)}.choice[data-k=apostas]::before{background:linear-gradient(135deg,#2DD4A7,#0FA3B1)}.choice[data-k=emocional]::before{background:linear-gradient(135deg,#4D8DFF,#7B61FF)}.choice[data-k=familia]::before{background:linear-gradient(135deg,#FF8FB8,#FFB347)}.choice[data-k=conversar]::before{background:linear-gradient(135deg,#0FA3B1,#4D8DFF)}.choice[data-k=respirar]::before{background:linear-gradient(135deg,#2DD4A7,#9BE564)}.choice[data-k=diario]::before{background:linear-gradient(135deg,#FFB347,#FF6B8B)}.choice[data-k=rede]::before{background:linear-gradient(135deg,#4D8DFF,#2DD4A7)}.choice[data-k=crise]::before{background:linear-gradient(135deg,#FF4D4D,#FF8A65)}
+.choice:hover{box-shadow:0 16px 30px -14px color-mix(in srgb,var(--accent) 70%,transparent)}
+.mood button{font-size:34px;padding:14px 0}.mood button:hover{transform:translateY(-4px) scale(1.06)}.mood button[aria-pressed=true]{background:linear-gradient(135deg,color-mix(in srgb,#6C5CE7 22%,var(--surface)),color-mix(in srgb,#0FA3B1 22%,var(--surface)))}
+.row .bubble,.intro .bubble{background:linear-gradient(135deg,color-mix(in srgb,#6C5CE7 14%,var(--surface)),color-mix(in srgb,#0FA3B1 14%,var(--surface)))}
+.orb{background:var(--g);opacity:.6}
+.avfloat svg,.row .av{filter:drop-shadow(0 12px 20px rgba(108,92,231,.5))}
+.sos{animation:pl 2.6s ease-in-out infinite}@keyframes pl{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--alert) 22%,transparent)}}
+@media (prefers-reduced-motion:reduce){.sos{animation:none}}
+.choice[data-k=contador]::before{content:"📅";background:linear-gradient(135deg,#FFB347,#FF6B8B)}.choice[data-k=quiz]::before{content:"🧭";background:linear-gradient(135deg,#7B61FF,#4D8DFF)}
+#snd .btn[aria-pressed=true]{background:var(--g);color:var(--accent-ink);border-color:transparent}
+.av .pup{transform-box:fill-box;animation:lk 6s ease-in-out infinite}@keyframes lk{0%,100%{transform:translate(0,0)}30%{transform:translate(1.8px,-.8px)}65%{transform:translate(-1.8px,.5px)}}
+.av .mouth{transform-box:fill-box;transform-origin:50% 0;animation:tk 2.8s ease-in-out infinite}@keyframes tk{50%{transform:scaleY(.65)}}
+.av .spk{transform-box:fill-box;transform-origin:center;animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{transform:scale(.6) rotate(20deg);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.av .pup,.av .mouth,.av .spk{animation:none}}
+.av .spr{transform-box:fill-box;transform-origin:50% 100%;animation:sw 3s ease-in-out infinite}@keyframes sw{50%{transform:rotate(9deg)}}
+@media (prefers-reduced-motion:reduce){.av .spr{animation:none}}
+.exit{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;background:#1E2B38;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px;box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}
+.wrap{padding-bottom:96px}
+body{font-size:var(--fs,18px)}.choice{font-size:1em}.choice small{font-size:.85em}.note{font-size:.85em}
+:root[data-hc] body{background:var(--bg)}:root[data-hc] h1{background:none;-webkit-text-fill-color:currentcolor;color:var(--ink)}:root[data-hc] .choice,:root[data-hc] .card,:root[data-hc] .bubble{border:3px solid var(--ink)}:root[data-hc] .lead,:root[data-hc] .choice small,:root[data-hc] .note{color:var(--ink)}:root[data-hc] .btn.ghost{border-width:3px}
+.choice[data-k=luto]::before{content:"🕊️";background:linear-gradient(135deg,#9AA8FF,#7B61FF)}.choice[data-k=burnout]::before{content:"🔋";background:linear-gradient(135deg,#FFB347,#FF7E67)}.choice[data-k=abuso]::before{content:"🛡️";background:linear-gradient(135deg,#FF6B8B,#7B61FF)}.choice[data-k=social]::before{content:"👥";background:linear-gradient(135deg,#4D8DFF,#2DD4A7)}.choice[data-k=telas]::before{content:"📱";background:linear-gradient(135deg,#0FA3B1,#7B61FF)}.choice[data-k=chat]::before{content:"✨";background:linear-gradient(135deg,#7B61FF,#FF6FA5)}.choice[data-k=conquistas]::before{content:"🏅";background:linear-gradient(135deg,#FFD166,#FFB347)}.choice[data-k=acess]::before{content:"🔠";background:linear-gradient(135deg,#4D8DFF,#0FA3B1)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:8px"><circle cx="12" cy="12" r="10" fill="var(--accent)" opacity=".25"/><circle cx="12" cy="12" r="5" fill="var(--accent)"/></svg>Acolher</span>
+<span><button class="tgl" id="tg" aria-label="Alternar tema claro e escuro">◐</button><button class="sos" id="sos">Preciso de ajuda agora</button></span>
+</header>
+<main id="app" aria-live="polite"></main>
+<button class="exit" id="ex" aria-label="Sair rapido: fecha o site e abre outra pagina">✕ Sair rápido</button>
+<p class="note">Este site orienta e indica caminhos. Ele não faz diagnóstico nem substitui o atendimento de um profissional de saúde. Nada do que você escolhe aqui é enviado para ninguém.</p>
+</div>
+<script>
+var maps=function(q){return "https://www.google.com/maps/search/"+encodeURIComponent(q)};
+var T={
+bebida:{t:"Bebida",s:"Quando beber já pesa em casa ou no trabalho",
+ intro:"Pedir ajuda com a bebida é um passo de coragem, não de fraqueza. Muita gente passa por isso e se recupera.",
+ sinais:["Beber mais do que você pretendia, com frequência","Sentir que precisa beber para relaxar, dormir ou aguentar o dia","Brigas, faltas ou problemas por causa da bebida"],
+ passos:["Conte para uma pessoa de confiança como você está","Procure o CAPS AD ou a UBS do seu bairro (atendimento gratuito pelo SUS)","Grupos como Alcoólicos Anônimos são gratuitos e acontecem em quase todas as cidades"],
+ aviso:"Quem bebe muito todos os dias não deve parar de repente sozinho. A abstinência pode ser perigosa. Procure atendimento médico.",
+ busca:"CAPS AD perto de mim",rotulo:"Ver CAPS AD perto de mim"},
+porno:{t:"Pornografia",s:"Quando você quer parar e não consegue",
+ intro:"Sem julgamento aqui. Vergonha costuma manter esse ciclo funcionando, e falar sobre isso já ajuda a quebrá-lo.",
+ sinais:["Tentar parar e não conseguir, mesmo querendo","Isso atrapalhar seu sono, trabalho ou relacionamento","Esconder, mentir ou se sentir isolado por causa disso"],
+ passos:["Observe quando acontece: tédio, solidão, estresse? Anotar ajuda","Um psicólogo pode acompanhar você. A UBS faz o encaminhamento pelo SUS","Se você tem um relacionamento, conversar com calma com a pessoa pode aliviar muito"],
+ busca:"psicólogo atendimento gratuito perto de mim",rotulo:"Ver atendimento psicológico perto de mim"},
+drogas:{t:"Drogas",s:"Para você ou para alguém que você ama",
+ intro:"Você não precisa estar no fundo do poço para pedir ajuda. Quanto antes, mais caminhos existem.",
+ sinais:["Usar mais, ou com mais frequência, do que antes","Deixar de lado família, estudo ou trabalho","Sentir mal-estar quando fica sem usar"],
+ passos:["Procure o CAPS AD da sua região. Pode ir sem encaminhamento","Narcóticos Anônimos e grupos de apoio para familiares também ajudam","Em caso de overdose ou mal-estar grave, ligue 192 (SAMU) imediatamente"],
+ busca:"CAPS AD perto de mim",rotulo:"Ver CAPS AD perto de mim"},
+apostas:{t:"Jogos e apostas",s:"Quando apostar saiu do controle",
+ intro:"Dívidas e segredos por causa de apostas são mais comuns do que parecem, e há saída.",
+ sinais:["Apostar para recuperar o que perdeu","Mentir sobre quanto gasta ou joga","Pegar dinheiro emprestado ou se endividar para apostar"],
+ passos:["Bloqueie apps e sites de apostas e peça a alguém de confiança para ajudar a vigiar","Procure o CAPS ou a UBS para acompanhamento psicológico","Jogadores Anônimos têm grupos gratuitos de apoio"],
+ busca:"CAPS perto de mim",rotulo:"Ver CAPS perto de mim"},
+emocional:{t:"Tristeza e ansiedade",s:"Quando a cabeça pesa há muito tempo",
+ intro:"Sentir-se assim não é fraqueza nem frescura. É um sinal de que você merece cuidado.",
+ sinais:["Tristeza ou desânimo por mais de duas semanas","Perder o interesse em coisas que você gostava","Mudanças fortes no sono, no apetite ou na energia"],
+ passos:["Se quiser conversar agora, o CVV atende pelo 188, a qualquer hora, de graça","Procure a UBS ou o CAPS da sua região para uma avaliação","Fale com alguém de confiança. Você não precisa explicar tudo, só dizer que não está bem"],
+ busca:"CAPS perto de mim",rotulo:"Ver CAPS perto de mim"},
+familia:{t:"Alguém que eu amo está sofrendo",s:"Para familiares e amigos",
+ intro:"Cuidar de quem sofre também cansa. Você pode ajudar sem se esquecer de você.",
+ sinais:["Isolamento, mudanças de humor ou afastamento de todos","Mentiras, dinheiro sumindo ou faltas frequentes","Você se sentir esgotado, culpado ou com medo o tempo todo"],
+ passos:["Converse em um momento calmo, sem acusar. Fale do que você sente e não do que a pessoa faz de errado","Você não consegue obrigar ninguém a mudar, mas pode mostrar onde há ajuda","Grupos como Al-Anon e Nar-Anon acolhem familiares gratuitamente","Procure apoio também para você, no CAPS ou na UBS"],
+ busca:"CAPS perto de mim",rotulo:"Ver CAPS perto de mim"},
+conversar:{t:"Como conversar com quem está sofrendo",s:"Dicas simples para ouvir e acolher",
+ intro:"Você não precisa ter as palavras certas. Estar presente já faz diferença.",
+ hs:"O que ajuda",sinais:["Ouvir sem interromper e sem tentar resolver tudo","Dizer algo como: “Estou aqui, e me importo com você”","Perguntar com calma: “Como posso te ajudar?”"],
+ hp:"O que evitar",passos:["Frases como “isso é frescura” ou “pense positivo”","Julgar, comparar com outras pessoas ou dar sermão","Prometer guardar segredo se a vida da pessoa estiver em risco"],
+ aviso:"Se a pessoa falar em se machucar, pergunte diretamente e fique com ela. Perguntar não coloca a ideia na cabeça de ninguém. Ligue para o CVV (188) ou para o SAMU (192).",
+ busca:"CAPS perto de mim",rotulo:"Ver CAPS perto de mim"},
+luto:{t:"Luto e perda",s:"Quando alguém querido se foi",
+ intro:"A dor da perda não tem prazo nem jeito certo. Sentir saudade, raiva ou vazio é humano.",
+ sinais:["Dificuldade de seguir a rotina por muito tempo","Isolamento e falta de vontade de ver as pessoas","Culpa ou a sensação de que a dor não vai passar"],
+ passos:["Permita-se sentir e falar sobre quem se foi","Mantenha o básico: comer, dormir e sair um pouco","Se o peso não diminui com o tempo, procure a UBS, o CAPS ou um psicólogo","Grupos de apoio ao luto ajudam muita gente"],
+ busca:"CAPS perto de mim",rotulo:"Ver CAPS perto de mim"},
+burnout:{t:"Esgotamento no trabalho",s:"Cansaço que o descanso não resolve",
+ intro:"Estar esgotado não é preguiça. É um sinal de que corpo e mente passaram do limite.",
+ sinais:["Cansaço constante, mesmo depois de descansar","Irritação, desânimo ou vontade de sumir do trabalho","Dificuldade de concentração e queda no rendimento"],
+ passos:["Converse com a chefia ou o RH, se for seguro, e peça uma paus
