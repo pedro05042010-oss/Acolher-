@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A7F92"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Acolher">
+<title>Acolher – apoio emocional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EEF3F2;--surface:#FFFFFF;--ink:#1E2B38;--muted:#52606D;--accent:#2F6F7A;--accent-ink:#FFFFFF;--line:#CFDAD8;--alert:#9B2C2C;--alert-bg:#FBECEA;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141E27;--surface:#1D2A36;--ink:#E7EEF0;--muted:#A5B3BD;--accent:#7FC4CE;--accent-ink:#0F1A22;--line:#2E3F4D;--alert:#F2A7A0;--alert-bg:#3A2224;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141E27;--surface:#1D2A36;--ink:#E7EEF0;--muted:#A5B3BD;--accent:#7FC4CE;--accent-ink:#0F1A22;--line:#2E3F4D;--alert:#F2A7A0;--alert-bg:#3A2224;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(800px 420px at 90% -5%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 65%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:18px;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding:20px 20px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:36px}
+.brand{font-weight:700;font-size:20px;letter-spacing:.01em}
+button,a.btn{font:inherit;cursor:pointer}
+.sos{background:var(--alert-bg);color:var(--alert);border:2px solid var(--alert);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+h1{font-size:clamp(30px,7vw,40px);line-height:1.15;margin:0 0 12px;font-weight:700}
+h2{font-size:22px;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:62ch}
+.lead{color:var(--muted)}
+.choices{display:grid;gap:10px;margin-top:28px}
+.choice{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;font-size:18px;box-shadow:0 1px 3px rgba(20,40,50,.07);transition:border-color .15s,transform .15s}
+.choice:hover{border-color:var(--accent);transform:translateY(-2px)}.choice.breathe{border-style:dashed}
+.choice small{display:block;color:var(--muted);font-size:15px}
+.choice.crisis{border-color:var(--alert);background:var(--alert-bg)}
+.arrow{color:var(--accent);font-size:22px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.back{background:none;border:none;color:var(--accent);font-weight:700;padding:6px 0;margin-bottom:18px;font-size:17px}
+ul{padding-left:22px;margin:0 0 14px}li{margin-bottom:8px;max-width:62ch}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.card strong{display:block}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:700;border-radius:12px;padding:14px 20px;border:none;margin:4px 8px 4px 0}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn.alert{background:var(--alert);color:var(--alert-bg)}
+.note{font-size:15px;color:var(--muted);border-top:1px solid var(--line);margin-top:36px;padding-top:16px}
+.warn{background:var(--alert-bg);color:var(--ink);border-left:5px solid var(--alert);border-radius:8px;padding:12px 16px;margin:16px 0}
+.big{font-size:44px;font-weight:700;line-height:1;margin:6px 0}
+.orb-wrap{position:relative;display:grid;place-items:center;height:280px;margin:16px 0}.orb{width:140px;height:140px;border-radius:50%;background:color-mix(in srgb,var(--accent) 38%,transparent);box-shadow:0 0 0 20px color-mix(in srgb,var(--accent) 16%,transparent);animation:br 8s ease-in-out infinite}.orb-text{position:absolute;font-weight:700;font-size:20px}@keyframes br{0%,100%{transform:scale(.7)}50%{transform:scale(1.4)}}
+.bubble{background:var(--surface);border:1.5px solid var(--line);border-radius:18px 18px 18px 4px;padding:14px 18px;box-shadow:0 1px 3px rgba(20,40,50,.07)}.row{display:flex;gap:14px;align-items:flex-end;margin-bottom:24px}.row .bubble{flex:1}.intro{text-align:center;padding-top:8px}.intro .bubble{text-align:left;margin:16px 0 24px;border-radius:18px;min-height:200px}.intro p{margin:0}.avfloat{display:inline-block;animation:fl 5s ease-in-out infinite}.av .eye{transform-box:fill-box;transform-origin:center;animation:bl 4.5s infinite}.sr{position:absolute;left:-9999px}@keyframes fl{50%{transform:translateY(-6px)}}@keyframes bl{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.orb,.av .eye,.avfloat,.choice{animation:none}}
+textarea{width:100%;font:inherit;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:12px;resize:vertical}.card small{color:var(--muted)}
+.tgl{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;font-size:16px;margin-right:8px}
+.choice{animation:up .5s ease backwards}@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.mood{display:flex;gap:8px;margin:6px 0 4px}.mood button{flex:1;font-size:30px;line-height:1;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 0;transition:transform .15s,border-color .15s}.mood button:hover,.mood button[aria-pressed=true]{transform:translateY(-3px);border-color:var(--accent)}.mood button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 18%,var(--surface))}
+h1,h2,.brand{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif}
+h1{letter-spacing:-.02em}
+h2::before{content:"";display:inline-block;width:7px;height:22px;border-radius:4px;background:var(--accent);margin-right:10px;vertical-align:-4px}
+body{background:radial-gradient(700px 420px at 95% -5%,color-mix(in srgb,var(--accent) 24%,transparent),transparent 65%),radial-gradient(600px 420px at -5% 105%,color-mix(in srgb,#F4A57A 26%,transparent),transparent 65%),var(--bg);background-attachment:fixed}
+.choice,.card,.mood button{border-radius:20px}
+.choice{box-shadow:0 10px 24px -14px rgba(20,60,70,.35);padding:15px 18px}
+.card{box-shadow:0 10px 24px -16px rgba(20,60,70,.3)}
+.choice::before{content:"";flex:none;width:48px;height:48px;margin-right:14px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.choice>span:first-child{flex:1}.choice small{margin-top:2px}
+.choice[data-k=bebida]::before{content:"🍷"}.choice[data-k=porno]::before{content:"🔒"}.choice[data-k=drogas]::before{content:"💊"}.choice[data-k=apostas]::before{content:"🎲"}.choice[data-k=emocional]::before{content:"🌧️"}.choice[data-k=familia]::before{content:"🤝"}.choice[data-k=conversar]::before{content:"💬"}.choice[data-k=respirar]::before{content:"🌿"}.choice[data-k=diario]::before{content:"📖"}.choice[data-k=rede]::before{content:"📍"}
+.choice[data-k=crise]::before{content:"🆘";background:color-mix(in srgb,var(--alert) 16%,transparent)}
+.btn{border-radius:999px;padding:14px 22px;box-shadow:0 10px 18px -10px color-mix(in srgb,var(--accent) 80%,transparent)}.btn.ghost{box-shadow:none}
+.row .bubble,.intro .bubble{background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+.avfloat svg,.row .av{filter:drop-shadow(0 10px 16px color-mix(in srgb,var(--accent) 40%,transparent))}
+.warn{border-radius:14px}
+:root{--accent:#0A7F92;--g:linear-gradient(120deg,#08788A,#5B3FD1,#C2397F)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g:linear-gradient(120deg,#5EDCEB,#A89BFF,#FF8FB8)}}
+:root[data-theme="dark"]{--g:linear-gradient(120deg,#5EDCEB,#A89BFF,#FF8FB8)}
+body{background:radial-gradient(620px 420px at 100% 0%,rgba(108,92,231,.30),transparent 65%),radial-gradient(560px 420px at 0% 45%,rgba(15,163,177,.24),transparent 65%),radial-gradient(620px 420px at 100% 100%,rgba(255,138,101,.28),transparent 65%),var(--bg);background-attachment:fixed}
+h1{width:fit-content;max-width:100%;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro h1{margin-left:auto;margin-right:auto}
+h2::before{background:var(--g)}
+.btn{background:var(--g);color:var(--accent-ink)}
+.choice::before{background:var(--g)}
+.choice[data-k=bebida]::before{background:linear-gradient(135deg,#FF7E67,#FF4D8D)}.choice[data-k=porno]::before{background:linear-gradient(135deg,#7B61FF,#4D8DFF)}.choice[data-k=drogas]::before{background:linear-gradient(135deg,#FFB347,#FF7E67)}.choice[data-k=apostas]::before{background:linear-gradient(135deg,#2DD4A7,#0FA3B1)}.choice[data-k=emocional]::before{background:linear-gradient(135deg,#4D8DFF,#7B61FF)}.choice[data-k=familia]::before{background:linear-gradient(135deg,#FF8FB8,#FFB347)}.choice[data-k=conversar]::before{background:linear-gradient(135deg,#0FA3B1,#4D8DFF)}.choice[data-k=respirar]::before{background:linear-gradient(135deg,#2DD4A7,#9BE564)}.choice[data-k=diario]::before{background:linear-gradient(135deg,#FFB347,#FF6B8B)}.choice[data-k=rede]::before{background:linear-gradient(135deg,#4D8DFF,#2DD4A7)}.choice[data-k=crise]::before{background:linear-gradient(135deg,#FF4D4D,#FF8A65)}
+.choice:hover{box-shadow:0 16px 30px -14px color-mix(in srgb,var(--accent) 70%,transparent)}
+.mood button{font-size:34px;padding:14px 0}.mood button:hover{transform:translateY(-4px) scale(1.06)}.mood button[aria-pressed=true]{background:linear-gradient(135deg,color-mix(in srgb,#6C5CE7 22%,var(--surface)),color-mix(in srgb,#0FA3B1 22%,var(--surface)))}
+.row .bubble,.intro .bubble{background:linear-gradient(135deg,color-mix(in srgb,#6C5CE7 14%,var(--surface)),color-mix(in srgb,#0FA3B1 14%,var(--surface)))}
+.orb{background:var(--g);opacity:.6}
+.avfloat svg,.row .av{filter:drop-shadow(0 12px 20px rgba(108,92,231,.5))}
+.sos{animation:pl 2.6s ease-in-out infinite}@keyframes pl{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--alert) 22%,transparent)}}
+@media (prefers-reduced-motion:reduce){.sos{animation:none}}
+.choice[data-k=contador]::before{content:"📅";background:linear-gradient(135deg,#FFB347,#FF6B8B)}.choice[data-k=quiz]::before{content:"🧭";background:linear-gradient(135deg,#7B61FF,#4D8DFF)}
+#snd .btn[aria-pressed=true]{background:var(--g);color:var(--accent-ink);border-color:transparent}
+.av .pup{transform-box:fill-box;animation:lk 6s ease-in-out infinite}@keyframes lk{0%,100%{transform:translate(0,0)}30%{transform:translate(1.8px,-.8px)}65%{transform:translate(-1.8px,.5px)}}
+.av .mouth{transform-box:fill-box;transform-origin:50% 0;animation:tk 2.8s ease-in-out infinite}@keyframes tk{50%{transform:scaleY(.65)}}
+.av .spk{transform-box:fill-box;transform-origin:center;animation:tw 2.4s ease-in-out infinite}@keyframes tw{50%{transform:scale(.6) rotate(20deg);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.av .pup,.av .mouth,.av .spk{animation:none}}
+.av .spr{transform-box:fill-box;transform-origin:50% 100%;animation:sw 3s ease-in-out infinite}@keyframes sw{50%{transform:rotate(9deg)}}
+@media (prefers-reduced-motion:reduce){.av .spr{animation:none}}
+.exit{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;background:#1E2B38;color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px;box-shadow:0 8px 20px -6px rgba(0,0,0,.5)}
+.wrap{padding-bottom:96px}
+body{font-size:var(--fs,18px)}.choice{font-size:1em}.choice small{font-size:.85em}.note{font-size:.85em}
+:root[data-hc] body{background:var(--bg)}:root[data-hc] h1{background:none;-webkit-text-fill-color:currentcolor;color:var(--ink)}:root[data-hc] .choice,:root[data-hc] .card,:root[data-hc] .bubble{border:3px solid var(--ink)}:root[data-hc] .lead,:root[data-hc] .choice small,:root[data-hc] .note{color:var(--ink)}:root[data-hc] .btn.ghost{border-width:3px}
+.choice[data-k=luto]::before{content:"🕊️";background:linear-gradient(135deg,#9AA8FF,#7B61FF)}.choice[data-k=burnout]::before{content:"🔋";background:linear-gradient(135deg,#FFB347,#FF7E67)}.choice[data-k=abuso]::before{content:"🛡️";background:linear-gradient(135deg,#FF6B8B,#7B61FF)}.choice[data-k=social]::before{content:"👥";background:linear-gradient(135deg,#4D8DFF,#2DD4A7)}.choice[data-k=telas]::before{content:"📱";background:linear-gradient(135deg,#0FA3B1,#7B61FF)}.choice[data-k=chat]::before{content:"✨";background:linear-gradient(135deg,#7B61FF,#FF6FA5)}.choice[data-k=conquistas]::before{content:"🏅";background:linear-gradient(135deg,#FFD166,#FFB347)}.choice[data-k=acess]::before{content:"🔠";background:linear-gradient(135deg,#4D8DFF,#0FA3B1)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<span class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-4px;margin-right:8px"><circle cx="12" cy="12" r="10" fill="var(--accent)" opacity=".25"/><circle cx="12" cy="12" r="5" fill="var(--accent)"/></svg>Acolher</span>
+<span><button class="tgl" id="tg" aria-label="Alternar tema claro e escuro">◐</button><button class="sos" id="sos">Preciso de ajuda agora</button></span>
+</header>
+<main id="app" aria-live="polite"></main>
+<button class="exit" id="ex" aria-label="Sair rapido: fecha o site e abre outra pagina">✕ Sair rápido</button>
+<p class="note">Este site orienta e indica caminhos. Ele não faz diagnóstico nem substitui o atendimento de um profissional de saúde. Nada do que você escolhe aqui é enviado para ninguém.</p>
+</div>
+<script>
+var maps=function(q){return "https://www.google.com/maps/search/"+encodeURIComponent(q)};
+var T={
+bebida:{t:"Bebida",s:"Quando beber já pesa em casa ou no trabalho",
+ intro:"Pedir ajuda com a bebida é um passo de coragem, não de fraqueza. Muita gente passa por isso e se recupera.",
+ sinais:["Beber mais do que você pretendia, com frequência","Sentir que precisa beber para relaxar, dormir ou aguentar o dia","Brigas, faltas ou problemas por causa da bebida"],
+ passos:["Conte para uma pessoa de confiança como você está","Procure o CAPS AD ou a UBS do seu bairro (atendimento gratuito pelo SUS)","Grupos como Alcoólicos Anônimos são gratuitos e acontecem em quase todas as cidades"],
+ aviso:"Quem bebe muito todos os dias não deve parar de repente sozinho. A abstinência pode ser perigosa. Procure atendimento médico.",
+ busca:"CAPS AD perto de mim",rotulo:"Ver CAPS AD perto de mim"},
+porno:{t:"Pornografia",s:"Quando você quer parar e não consegue",
+ intro:"Sem julgamento aqui. Vergonha costuma manter esse ciclo funcionando, e falar sobre isso já ajuda a quebrá-lo.",
+ sinais:["Tentar parar e não conseguir, mesmo querendo","Isso atrapalhar seu sono, trabalho ou relacionamento","Esconder, mentir ou se sentir isolado por causa disso"],
+ passos:["Observe quando acontece: tédio, solidão, estresse? Anotar ajuda","Um psicólogo pode acompanhar você. A UBS faz o encaminhamento pelo SUS","Se você tem um relacionamento, conversar com calma com a pessoa pode aliviar muito"],
+ busca:"psicólogo atendimento gratuito perto de mim",rotulo:"Ver atendimento psicológico perto de mim"},
+drogas:{t:"Drogas",s:"Para você ou para alguém que você ama",
+ intro:"Você não precisa estar no fundo do poço para pedir ajuda. Quanto antes, mais caminhos existem.",
+ sinais:["Usar mais, ou com mais frequência, do que antes","Deixar de lado família, estudo ou trabalho","Sentir mal-estar quando fica sem usar"],
+ passos:["Procure o CAPS AD da sua região. Pode ir sem encaminhamento","Narcóticos Anônimos e grupos de apoio para familiares também ajudam","Em caso de overdose ou mal-estar grave, ligue 192 (SAMU) imediatamente"],
+ busca:"CAPS AD perto de mim",rotulo:"Ver CAPS AD perto de mim"},
+apostas:{t:"Jogos e apostas",s:"Quando apostar saiu do controle",
+ intro:"Dívidas e segredos por causa de apostas são mais comuns do que parecem, e há saída.",
+ sinais:["Apostar para recuperar o que perdeu","Mentir sobre quanto gasta ou joga","Pegar dinheiro emprestado ou se endividar para apostar"],
+ passos:["Bloqueie apps e sites de apostas e peça a alguém de confiança para ajudar a vigiar","Procure o CAPS ou a UBS para acompanhamento psicológico","Jogadores Anônimos têm grupos gratuitos de apoio"],
+ busca:"CAPS perto de mim",rotulo:"Ver CAPS perto de mim"},
+emocional:{t:"Tristeza e ansiedade",s:"Quando a cabeça pesa há muito tempo",
+     intro:"Sentir-se assim não é fraqueza nem frescura. É um sinal de que você merece cuidado.",
+ sinais:["Tristeza ou desânimo por mais de duas semanas","Perder o interesse em coisas que você gostava","Mudanças fortes no sono, no apetite ou na energia"],
+ passos:["Se quiser conversar agora, o CVV atende pelo 188, a qualquer hora, de graça","Procure a UBS ou o CAPS da sua região para uma avaliação","Fale com alguém de confiança. Você não precisa explicar tudo, só dizer que não está bem"],
+ busca:"CAPS perto de mim",rotulo:"Ver CAPS perto de mim"},
+familia:{t:"Alguém que eu amo está sofrendo",s:"Para familiares e amigos",
+ intro:"Cuidar de quem sofre também cansa. Você pode ajudar sem se esquecer de você.",
+ sinais:["Isolamento, mudanças de humor ou afastamento de todos","Mentiras, dinheiro sumindo ou faltas frequentes","Você se sentir esgotado, culpado ou com medo o tempo todo"],
+ passos:["Converse em um momento calmo, sem acusar. Fale do que você sente e não do que a pessoa faz de errado","Você não consegue obrigar ninguém a mudar, mas pode mostrar onde há ajuda","Grupos como Al-Anon e Nar-Anon acolhem familiares gratuitamente","Procure apoio também para você, no CAPS ou na UBS"],
+ busca:"CAPS perto de mim",rotulo:"Ver CAPS perto de mim"},
+conversar:{t:"Como conversar com quem está sofrendo",s:"Dicas simples para ouvir e acolher",
+ intro:"Você não precisa ter as palavras certas. Estar presente já faz diferença.",
+ hs:"O que ajuda",sinais:["Ouvir sem interromper e sem tentar resolver tudo","Dizer algo como: “Estou aqui, e me importo com você”","Perguntar com calma: “Como posso te ajudar?”"],
+ hp:"O que evitar",passos:["Frases como “isso é frescura” ou “pense positivo”","Julgar, comparar com outras pessoas ou dar sermão","Prometer guardar segredo se a vida da pessoa estiver em risco"],
+ aviso:"Se a pessoa falar em se machucar, pergunte diretamente e fique com ela. Perguntar não coloca a ideia na cabeça de ninguém. Ligue para o CVV (188) ou para o SAMU (192).",
+ busca:"CAPS perto de mim",rotulo:"Ver CAPS perto de mim"},
+luto:{t:"Luto e perda",s:"Quando alguém querido se foi",
+ intro:"A dor da perda não tem prazo nem jeito certo. Sentir saudade, raiva ou vazio é humano.",
+ sinais:["Dificuldade de seguir a rotina por muito tempo","Isolamento e falta de vontade de ver as pessoas","Culpa ou a sensação de que a dor não vai passar"],
+ passos:["Permita-se sentir e falar sobre quem se foi","Mantenha o básico: comer, dormir e sair um pouco","Se o peso não diminui com o tempo, procure a UBS, o CAPS ou um psicólogo","Grupos de apoio ao luto ajudam muita gente"],
+ busca:"CAPS perto de mim",rotulo:"Ver CAPS perto de mim"},
+burnout:{t:"Esgotamento no trabalho",s:"Cansaço que o descanso não resolve",
+ intro:"Estar esgotado não é preguiça. É um sinal de que corpo e mente passaram do limite.",
+ sinais:["Cansaço constante, mesmo depois de descansar","Irritação, desânimo ou vontade de sumir do trabalho","Dificuldade de concentração e queda no rendimento"],
+ passos:["Converse com a chefia ou o RH, se for seguro, e peça uma pausa","Separe um tempo de descanso de verdade, sem telas","Procure a UBS: um médico pode avaliar e orientar um afastamento, se necessário","Um psicólogo ajuda a reorganizar limites e rotina"],
+ busca:"UBS perto de mim",rotulo:"Ver UBS perto de mim"},
+abuso:{t:"Relacionamento abusivo",s:"Medo, controle ou violência no relacionamento",
+ intro:"Você não tem culpa do que está vivendo. Abuso não é só agressão física: controle, humilhação e isolamento também são violência.",
+ sinais:["Ter celular, dinheiro ou saídas controlados","Ser humilhado(a), ameaçado(a) ou culpado(a) por tudo","Sentir medo de como a pessoa vai reagir"],
+ passos:["Converse com alguém de confiança e, se puder, guarde provas (mensagens, fotos)","A Central de Atendimento à Mulher (180) é gratuita e funciona 24 horas","Procure o CRAS, o CREAS ou a Delegacia da Mulher","Planeje com calma uma forma segura de sair"],
+ aviso:"Se você está em perigo agora, ligue 190 (Polícia). Se alguém controla seu celular, apague o histórico do navegador depois de usar este site ou use o botão Sair rápido.",
+ busca:"Delegacia da Mulher perto de mim",rotulo:"Ver Delegacia da Mulher perto de mim"},
+social:{t:"Ansiedade social",s:"Medo de julgamento perto de outras pessoas",
+ intro:"Muita gente sente isso, e dá para melhorar com acompanhamento e treino aos poucos.",
+ sinais:["Evitar situações com gente por medo de passar vergonha","Coração acelerado, suor ou tremor ao falar com outros","Ficar remoendo as conversas depois"],
+ passos:["Comece com passos pequenos, como cumprimentar alguém ou fazer uma pergunta","Respire devagar antes de situações difíceis (há um exercício aqui no site)","A terapia com um psicólogo costuma ajudar bastante","Procure a UBS ou o CAPS para o primeiro atendimento"],
+ busca:"CAPS perto de mim",rotulo:"Ver CAPS perto de mim"},
+telas:{t:"Celular e redes sociais",s:"Quando o tempo na tela já pesa",
+ intro:"Usar muito o celular não faz de você uma pessoa fraca. Muitos apps são feitos para prender a atenção.",
+ sinais:["Perder horas sem perceber e se sentir pior depois","Mexer no celular até tarde e dormir mal","Ficar ansioso(a) quando está sem o celular"],
+ passos:["Desative notificações e deixe o celular fora do quarto à noite","Defina horários sem tela, como nas refeições","Use o limite de tempo de apps do próprio celular","Se atrapalha sono, estudo ou relações, procure a UBS ou um psicólogo"],
+ busca:"UBS perto de mim",rotulo:"Ver UBS perto de mim"}
+};
+var Q=["Um passo pequeno hoje ainda é um passo.","Pedir ajuda não é fraqueza. É cuidar de você.","Você não precisa resolver tudo hoje.","Dias difíceis passam, e você não está sozinho(a).","Descansar também faz parte do caminho.","Falar sobre o que dói já alivia um pouco.","Você merece o mesmo carinho que dá aos outros."];
+var ML=["Muito mal","Mal","Mais ou menos","Bem","Muito bem"];
+var MR=["Sinto muito que hoje esteja tão difícil. Você não precisa enfrentar isso sozinho(a). Se quiser conversar agora, o CVV atende a qualquer hora.","Dias assim pesam mesmo. Obrigada por ser sincero(a) comigo. Veja abaixo o que mais combina com o que você sente.","Dias “mais ou menos” também merecem cuidado. Que tal respirar um minuto ou olhar as opções abaixo?","Que bom! Cuide bem desse momento. Se quiser, veja como ajudar alguém que você ama.","Que bom ouvir isso! 😊 Você também pode ajudar quem está por perto, veja a opção para familiares."];
+var app=document.getElementById("app");
+function greet(){var h=new Date().getHours();return h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"}
+function show(html){stopSnd();app.innerHTML=html;var h=app.querySelector("h1");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true})}window.scrollTo(0,0)}
+function home(){
+ var moods=["😞","😕","😐","🙂","😊"].map(function(e,i){return '<button data-m="'+i+'" aria-pressed="false" aria-label="'+ML[i]+'">'+e+'</button>'}).join("");
+ var items=Object.keys(T).map(function(k,i){return '<button class="choice" style="animation-delay:'+(i*70)+'ms" data-k="'+k+'"><span>'+T[k].t+'<small>'+T[k].s+'</small></span><span class="arrow" aria-hidden="true">›</span></button>'}).join("");
+ show('<div class="row">'+av(64)+'<div class="bubble"><small style="color:var(--muted)">Frase de hoje</small><br>'+Q[Math.floor(Math.random()*Q.length)]+'</div></div><h1>'+greet()+'. Como você está hoje?</h1><p class="lead">Toque no rosto que combina com o seu dia. Depois, escolha como posso ajudar. Ninguém vai saber o que você escolheu.</p><div class="mood" role="group" aria-label="Como você está se sentindo">'+moods+'</div><div class="bubble" id="mr" role="status" hidden style="margin-top:12px"></div><div class="choices"><button class="choice" data-k="chat"><span>Conversar com a Nexa<small>Ela faz perguntas e te leva ao caminho certo</small></span><span class="arrow" aria-hidden="true">›</span></button>'+items+'<button class="choice breathe" data-k="respirar"><span>Respirar um minuto<small>Um exercício simples para acalmar agora</small></span><span class="arrow" aria-hidden="true">›</span></button><button class="choice breathe" data-k="diario"><span>Diário de gratidão<small>Anote uma coisa boa do seu dia</small></span><span class="arrow" aria-hidden="true">›</span></button><button class="choice breathe" data-k="rede"><span>Onde buscar ajuda<small>Serviços gratuitos e grupos de apoio</small></span><span class="arrow" aria-hidden="true">›</span></button><button class="choice breathe" data-k="contador"><span>Meu contador de dias<small>Acompanhe sua jornada, um dia de cada vez</small></span><span class="arrow" aria-hidden="true">›</span></button><button class="choice breathe" data-k="quiz"><span>Quiz de sinais<small>Cinco perguntas para entender se vale buscar ajuda</small></span><span class="arrow" aria-hidden="true">›</span></button><button class="choice breathe" data-k="conquistas"><span>Minhas conquistas<small>Medalhas pela sua jornada</small></span><span class="arrow" aria-hidden="true">›</span></button><button class="choice breathe" data-k="acess"><span>Acessibilidade<small>Letra maior e alto contraste</small></span><span class="arrow" aria-hidden="true">›</span></button><button class="choice crisis" data-k="crise"><span>Estou pensando em me machucar<small>Ajuda imediata, a qualquer hora</small></span><span class="arrow" aria-hidden="true">›</span></button></div><p style="margin-top:22px"><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Encontrei o Acolher, um site gratuito de apoio emocional. Pode ajudar você ou alguém que você ama: '+location.href)+'">Indicar a um amigo pelo WhatsApp</a><button class="btn ghost" data-k="instalar">Instalar no celular</button></p>');
+}
+function topic(k){
+ var d=T[k];
+ var li=function(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'};
+ show('<button class="back" data-k="home">‹ Voltar</button><h1>'+d.t+'</h1><div class="row">'+av(56)+'<div class="bubble">'+d.intro+'</div></div>'+
+ '<h2>'+(d.hs||"Sinais para observar")+'</h2>'+li(d.sinais)+
+ '<h2>'+(d.hp||"Primeiros passos")+'</h2>'+li(d.passos)+
+ (d.aviso?'<div class="warn">'+d.aviso+'</div>':'')+
+ '<h2>Ajuda perto de você</h2><a class="btn" href="'+maps(d.busca)+'" target="_blank" rel="noopener">'+d.rotulo+'</a><a class="btn ghost" href="tel:188">Conversar agora: CVV 188</a>');
+}
+function crise(){
+ show('<button class="back" data-k="home">‹ Voltar</button><h1>Você não está sozinho(a). Vamos buscar ajuda agora.</h1>'+
+ '<p class="lead">O que você sente é real e merece cuidado. Fale com uma pessoa neste momento.</p>'+
+ '<div class="card"><strong>CVV: conversa de apoio, 24 horas, gratuita</strong><div class="big">188</div><a class="btn" href="tel:188">Ligar para o CVV</a></div>'+
+ '<div class="card"><strong>Risco imediato à vida</strong><div class="big">192</div><a class="btn alert" href="tel:192">Ligar para o SAMU</a></div>'+
+ '<h2>Enquanto isso</h2><ul><li>Avise alguém que esteja perto de você e peça para ficar com você</li><li>Afaste de você qualquer coisa que possa te machucar</li><li>Se puder, vá até uma UPA ou pronto-socorro</li></ul>'+
+ '<a class="btn ghost" href="'+maps("UPA 24h perto de mim")+'" target="_blank" rel="noopener">Ver UPA mais próxima</a>');
+}
+var bt=null;
+function respirar(){
+ show('<button class="back" data-k="home">‹ Voltar</button><h1>Vamos respirar juntos</h1><p class="lead">Acompanhe o círculo. Inspire quando ele crescer e solte o ar quando ele diminuir. Sem pressa.</p><div class="orb-wrap"><div class="orb"></div><div class="orb-text" id="ot">Inspire</div></div><p class="lead" style="margin-bottom:6px">Som de fundo (opcional)</p><div id="snd"><button class="btn ghost" data-s="rain" aria-pressed="false">🌧️ Chuva</button><button class="btn ghost" data-s="waves" aria-pressed="false">🌊 Ondas</button><button class="btn ghost" data-s="wind" aria-pressed="false">🍃 Vento</button><button class="btn ghost" data-s="none" aria-pressed="false">Silêncio</button></div><a class="btn ghost" href="tel:188" style="margin-top:14px">Prefiro conversar: CVV 188</a>');
+ clearInterval(bt);var on=true;
+ bt=setInterval(function(){var e=document.getElementById("ot");if(!e){clearInterval(bt);return}on=!on;e.textContent=on?"Inspire":"Solte o ar"},4000);
+}
+var LOCAL=[]; /* Serviços da sua cidade: preencha com {n:"Nome",d:"Descrição",tel:"(00) 0000-0000",end:"Endereço"} */
+var REDE=[["CVV (Centro de Valorização da Vida)","Conversa de apoio emocional, 24 horas, gratuita","tel:188","Ligar 188"],["SAMU","Emergências médicas e risco imediato à vida","tel:192","Ligar 192"],["CAPS e CAPS AD","Atendimento gratuito pelo SUS para saúde mental e uso de álcool e drogas",maps("CAPS perto de mim"),"Ver no mapa"],["UBS","Primeiro atendimento e encaminhamento pelo SUS",maps("UBS perto de mim"),"Ver no mapa"],["Grupos de apoio","Alcoólicos Anônimos, Narcóticos Anônimos, Jogadores Anônimos e Al-Anon / Nar-Anon (para familiares)",maps("Alcoólicos Anônimos perto de mim"),"Ver grupos perto de mim"]];
+function rede(){
+ var c=function(n,d,h,l){return '<div class="card"><strong>'+n+'</strong><p style="margin:4px 0 10px">'+d+'</p><a class="btn ghost" href="'+h+'" target="_blank" rel="noopener" style="margin:0">'+l+'</a></div>'};
+ var loc=LOCAL.length?'<h2>Na sua cidade</h2>'+LOCAL.map(function(x){return c(x.n,x.d+(x.end?'<br>'+x.end:''),'tel:'+x.tel.replace(/[^0-9+]/g,''),'Ligar '+x.tel)}).join(''):'';
+ show('<button class="back" data-k="home">‹ Voltar</button><h1>Onde buscar ajuda</h1><p class="lead">Serviços gratuitos que existem em todo o Brasil.</p>'+REDE.map(function(r){return c(r[0],r[1],r[2],r[3])}).join('')+loc);
+}
+function go(k){
+ if(k.indexOf("tel:")===0){location.href=k;return}
+ var m={home:home,crise:crise,respirar:respirar,diario:diario,rede:rede,contador:contador,quiz:quiz,instalar:instalar,chat:chat,conquistas:conquistas,acess:acess};
+ if(m[k])m[k]();else topic(k);
+}
+function sair(){stopSnd();app.innerHTML="";document.title="Google";location.replace("https://www.google.com")}
+var CH={
+s:{q:"Oi, eu sou a Nexa. Quero te ouvir. Como você está se sentindo agora?",o:[["Triste ou sem energia","t1"],["Ansioso(a) ou com medo","a1"],["Preso(a) em um hábito que me faz mal","h1"],["Preocupado(a) com alguém","f1"],["Só quero conversar","c1"]]},
+t1:{q:"Sinto muito que esteja assim. Há quanto tempo você se sente desse jeito?",o:[["Poucos dias","t2"],["Algumas semanas","r1"],["Meses ou mais","r1"]]},
+t2:{q:"Dias difíceis acontecem, e é bom você prestar atenção em si. Que tal um minuto de respiração ou escrever no diário? Se piorar ou durar mais de duas semanas, procure a UBS.",end:[["Respirar um minuto","respirar"],["Abrir o diário","diario"]]},
+r1:{q:"Obrigada por me contar. Você tem pensado em se machucar ou que seria melhor não estar aqui?",o:[["Sim","crise"],["Não","r2"]]},
+r2:{q:"Obrigada por responder. Tristeza por tanto tempo merece o cuidado de um profissional. Vamos ver os caminhos?",end:[["Ver ajuda para tristeza","emocional"],["Onde buscar ajuda","rede"]]},
+a1:{q:"Ansiedade pesa mesmo. Você quer algo para acalmar agora ou entender melhor o que sente?",o:[["Acalmar agora","a2"],["Entender melhor","a3"]]},
+a2:{q:"Vamos respirar juntos. Se a ansiedade vier todo dia ou atrapalhar sua vida, procure a UBS.",end:[["Respirar um minuto","respirar"]]},
+a3:{q:"Tudo bem. Estes caminhos podem ajudar.",end:[["Tristeza e ansiedade","emocional"],["Ansiedade social","social"],["Quiz de sinais","quiz"]]},
+h1:{q:"Falar sobre isso já é um passo importante. Qual é o hábito?",o:[["Bebida","bebida"],["Drogas","drogas"],["Pornografia","porno"],["Apostas","apostas"],["Celular e redes","telas"]]},
+f1:{q:"Cuidar de quem a gente ama também cansa. O que você precisa agora?",o:[["Saber como conversar com a pessoa","conversar"],["Entender como ajudar","familia"]]},
+c1:{q:"Estou aqui. Você pode escrever no diário o que sente (fica só no seu aparelho) ou conversar com uma pessoa de verdade pelo CVV, no 188.",end:[["Abrir o diário","diario"],["Ligar para o CVV","tel:188"]]}
+};
+function chat(id){
+ var n=CH[id||"s"],btn=function(o,c){return '<button class="btn'+c+'" data-ch="'+o[1]+'" style="display:block;width:100%;margin:0 0 10px;text-align:left">'+o[0]+'</button>'};
+ show('<h1 class="sr">Conversa com a Nexa</h1><button class="back" data-k="home">‹ Voltar</button><div class="row">'+av(64)+'<div class="bubble">'+n.q+'</div></div>'+(n.o?n.o.map(function(o){return btn(o," ghost")}).join(""):n.end.map(function(o){return btn(o,"")}).join("")));
+}
+var AX={fs:18,hc:false};
+function axa(){var r=document.documentElement;r.style.setProperty("--fs",AX.fs+"px");if(AX.hc)r.setAttribute("data-hc","");else r.removeAttribute("data-hc")}
+function axl(){try{var j=JSON.parse(localStorage.getItem("acolher_ax"));if(j){AX.fs=j.fs||18;AX.hc=!!j.hc}}catch(e){}axa()}
+function axs(){try{localStorage.setItem("acolher_ax",JSON.stringify(AX))}catch(e){}axa()}
+function acess(){
+ show('<button class="back" data-k="home">‹ Voltar</button><h1>Acessibilidade</h1><p class="lead">Ajuste o site para ficar mais confortável de ler.</p><div class="card"><strong>Tamanho da letra</strong><div style="margin-top:10px"><button class="btn ghost" data-ac="dec">A−</button><button class="btn ghost" data-ac="inc">A+</button><button class="btn ghost" data-ac="rst">Restaurar padrão</button></div></div><div class="card"><strong>Alto contraste</strong><p style="margin:6px 0 10px">Deixa bordas e cores mais fortes e tira o degradê dos títulos.</p><button class="btn ghost" data-ac="hc">'+(AX.hc?"Desligar":"Ligar")+' alto contraste</button></div>');
+}
+function visit(){try{var v=JSON.parse(localStorage.getItem("acolher_vis"))||[],d=new Date().toISOString().slice(0,10);if(v.indexOf(d)<0){v.push(d);localStorage.setItem("acolher_vis",JSON.stringify(v.slice(-60)))}}catch(e){}}
+function nv(){try{return (JSON.parse(localStorage.getItem("acolher_vis"))||[]).length}catch(e){return 0}}
+function conquistas(){
+ var mx=0,now=Date.now();lc().forEach(function(x){mx=Math.max(mx,Math.floor((now-x.s)/864e5))});
+ var n=ld().length,v=nv();
+ var B=[["👣","Primeiro passo","Usou o Acolher",v>=1],["🔁","Voltou 3 dias","3 dias de visita",v>=3],["🌟","Uma semana","7 dias de visita",v>=7],["📖","Primeiro registro","1 entrada no diário",n>=1],["✍️","Sete registros","7 entradas no diário",n>=7],["🗓️","Trinta registros","30 entradas no diário",n>=30],["🌱","1 dia","Contador: 1 dia",mx>=1],["🌿","1 semana","Contador: 7 dias",mx>=7],["🌳","1 mês","Contador: 30 dias",mx>=30],["🏔️","3 meses","Contador: 90 dias",mx>=90],["👑","1 ano","Contador: 365 dias",mx>=365]];
+ var u=B.filter(function(b){return b[3]}).length;
+ show('<button class="back" data-k="home">‹ Voltar</button><h1>Minhas conquistas</h1><p class="lead">'+u+' de '+B.length+' conquistas. Tudo fica só neste aparelho.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">'+B.map(function(b){return '<div class="card" style="text-align:center;margin:0;'+(b[3]?'':'opacity:.5')+'"><div style="font-size:34px">'+(b[3]?b[0]:'🔒')+'</div><strong>'+b[1]+'</strong><small>'+b[2]+'</small></div>'}).join("")+'</div>');
+}
+var AC=null,AN=null;
+function stopSnd(){if(AN){try{AN.stop()}catch(e){}AN=null}}
+function playSnd(kind){
+ stopSnd();if(kind==="none")return;
+ var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+ AC=AC||new Ctx();if(AC.resume)AC.resume();
+ var len=AC.sampleRate*2,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0),last=0;
+ for(var i=0;i<len;i++){var w=Math.random()*2-1;if(kind==="rain"){d[i]=w}else{last=(last+0.02*w)/1.02;d[i]=last*3.5}}
+ var src=AC.createBufferSource();src.buffer=buf;src.loop=true;
+ var f=AC.createBiquadFilter(),g=AC.createGain();
+ if(kind==="rain"){f.type="highpass";f.frequency.value=1200;g.gain.value=.12;AN=src}
+ else if(kind==="waves"){f.type="lowpass";f.frequency.value=700;g.gain.value=.5;var l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=.11;lg.gain.value=.3;l.connect(lg);lg.connect(g.gain);l.start();AN={stop:function(){src.stop();l.stop()}}}
+ else{f.type="bandpass";f.frequency.value=400;f.Q.value=.6;g.gain.value=.35;AN=src}
+ src.connect(f);f.connect(g);g.connect(AC.destination);src.start();
+}
+function instalar(){
+ show('<button class="back" data-k="home">‹ Voltar</button><h1>Instalar no celular</h1><p class="lead">Assim o Acolher fica com um ícone na tela inicial e abre em tela cheia, como um aplicativo.</p><div class="card"><strong>Android (Chrome)</strong><p style="margin:6px 0 0">Toque nos três pontinhos no canto, depois em “Adicionar à tela inicial” ou “Instalar app”.</p></div><div class="card"><strong>iPhone (Safari)</strong><p style="margin:6px 0 0">Toque no botão de compartilhar (o quadrado com a seta para cima), depois em “Adicionar à Tela de Início”.</p></div><p class="note">Dica: abra o site no navegador comum (Chrome ou Safari) para essas opções aparecerem.</p>');
+}
+var CK="acolher_cont";
+function lc(){try{return JSON.parse(localStorage.getItem(CK))||[]}catch(e){return []}}
+function sc(a){try{localStorage.setItem(CK,JSON.stringify(a))}catch(e){}}
+var CN=["Bebida","Drogas","Pornografia","Apostas","Outro hábito"];
+function contador(){
+ var a=lc(),now=Date.now();
+ var opts=CN.map(function(n){return '<option>'+n+'</option>'}).join("");
+ var list=a.length?a.map(function(x,i){var d=Math.floor((now-x.s)/864e5);var m=d===0?"Hoje é o primeiro dia. Já é um grande passo.":d<7?"Um dia de cada vez. Cada dia conta.":d<30?"Mais de uma semana! Que conquista.":d<90?"Mais de um mês! Você está construindo algo grande.":d<365?"Mais de três meses! Orgulho do seu caminho.":"Mais de um ano! Uma conquista enorme.";return '<div class="card"><strong>Sem '+x.n.toLowerCase()+'</strong><div class="big">'+d+' <small style="font-size:20px">'+(d===1?"dia":"dias")+'</small></div><p style="margin:6px 0 10px">'+m+'</p><button class="btn ghost" style="margin:0 8px 0 0;font-size:15px;padding:10px 16px" data-c="reset'+i+'">Recomecei</button><button class="back" style="margin:0;font-size:15px" data-c="del'+i+'">Apagar</button></div>'}).join(""):'<p class="lead">Você ainda não começou nenhuma contagem.</p>';
+ show('<button class="back" data-k="home">‹ Voltar</button><h1>Meu contador de dias</h1><div class="row">'+av(56)+'<div class="bubble">Escolha o que você quer deixar para trás e comece a contar hoje. Se recomeçar, tudo bem: o que você já viveu não se perde. Fica só neste aparelho.</div></div><label for="cn" class="sr">O que você quer parar</label><select id="cn" style="font:inherit;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%">'+opts+'</select><button class="btn" data-c="add" style="margin-top:10px">Começar a contar hoje</button><h2>Minhas contagens</h2>'+list);
+}
+var QS={generic:["Nos últimos meses, você tentou diminuir ou parar e não conseguiu?","Isso já causou problemas na família, no trabalho ou nos estudos?","Você sente que precisa disso para lidar com o estresse ou com os sentimentos?","Alguém próximo já demonstrou preocupação com isso?","Você sente culpa ou vergonha depois?"],emocional:["Você se sente triste, vazio(a) ou ansioso(a) quase todos os dias há mais de duas semanas?","Perdeu o interesse em coisas que antes gostava?","Seu sono, apetite ou energia mudaram bastante?","Está difícil trabalhar, estudar ou se relacionar por causa disso?","Você tem pensado que seria melhor não estar aqui ou em se machucar?"]};
+var qz=null;
+function quiz(){show('<button class="back" data-k="home">‹ Voltar</button><h1>Quiz de sinais</h1><p class="lead">Cinco perguntas rápidas. Não é um diagnóstico, só uma forma de entender se vale buscar ajuda. Nada é enviado nem guardado. Sobre o que você quer pensar?</p>'+["bebida","drogas","porno","apostas","emocional"].map(function(k){return '<button class="btn ghost" data-qk="'+k+'" style="margin-bottom:10px">'+T[k].t+'</button>'}).join(""))}
+function qask(){
+ var l=qz.k==="emocional"?QS.emocional:QS.generic;
+ if(qz.i>=l.length){qend();return}
+ show('<button class="back" data-k="quiz">‹ Voltar</button><p class="lead">Pergunta '+(qz.i+1)+' de '+l.length+'</p><h1 style="font-size:28px">'+l[qz.i]+'</h1><button class="btn" data-q="y">Sim</button><button class="btn ghost" data-q="n">Não</button>');
+}
+function qend(){
+ var n=qz.n,k=qz.k,r=n<=1?"Você marcou poucos sinais. Mesmo assim, se algo te incomoda, conversar com alguém ou com um profissional é sempre válido.":n<=3?"Alguns sinais merecem atenção. Vale conversar com um profissional de saúde e com alguém de confiança.":"Você marcou vários sinais. Recomendo procurar ajuda profissional em breve. Você não precisa passar por isso sozinho(a).";
+ var cr=qz.risk?'<div class="warn"><b>Você marcou pensamentos de se machucar.</b> Isso merece atenção agora. Fale com o CVV pelo 188 (24h, gratuito) ou ligue 192 (SAMU) se houver risco imediato.<br><a class="btn alert" href="tel:188" style="margin-top:10px">Ligar 188</a></div>':'';
+ show('<button class="back" data-k="quiz">‹ Voltar</button><h1>Resultado</h1>'+cr+'<div class="row">'+av(56)+'<div class="bubble">'+r+'</div></div><p class="lead">Este quiz não é um diagnóstico e não substitui um profissional.</p><button class="btn" data-k="'+k+'">Ver caminhos de ajuda</button>');
+}
+var DK="acolher_diario";
+function ld(){try{return JSON.parse(localStorage.getItem(DK))||[]}catch(e){return []}}
+function sv(a){try{localStorage.setItem(DK,JSON.stringify(a))}catch(e){}}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function diario(){
+ var a=ld();
+ var list=a.length?a.map(function(x,i){return '<div class="card"><small>'+x.d+'</small><p style="margin:4px 0 8px">'+esc(x.t)+'</p><button class="back" style="margin:0;font-size:15px" data-d="'+i+'">Apagar</button></div>'}).join(""):'<p class="lead">Você ainda não escreveu nada. Comece com algo pequeno.</p>';
+ show('<button class="back" data-k="home">‹ Voltar</button><h1>Diário de gratidão</h1><div class="row">'+av(56)+'<div class="bubble">Escreva uma coisa boa de hoje, mesmo pequena. Fica só neste aparelho, e só você vê.</div></div><label for="gt" class="sr">O que foi bom hoje</label><textarea id="gt" rows="3" maxlength="300" placeholder="Hoje eu sou grato(a) por..."></textarea><button class="btn" data-a="save" style="margin-top:10px">Salvar</button><h2>Seus registros</h2>'+list);
+}
+document.addEventListener("click",function(e){
+ var m=e.target.closest("[data-m]");
+ if(m){var i=+m.getAttribute("data-m"),r=document.getElementById("mr");document.querySelectorAll(".mood button").forEach(function(x){x.setAttribute("aria-pressed",x===m)});r.hidden=false;r.innerHTML=MR[i]+(i===0?' <a href="tel:188"><b>Ligar 188</b></a>':"");return}
+ var s=e.target.closest("[data-a]");
+ if(s){var t=document.getElementById("gt").value.trim();if(t){var a=ld();a.unshift({d:new Date().toLocaleDateString("pt-BR"),t:t});sv(a.slice(0,30))}diario();return}
+ var x=e.target.closest("[data-d]");
+ if(x){var a2=ld();a2.splice(+x.getAttribute("data-d"),1);sv(a2);diario();return}
+ var c=e.target.closest("[data-c]");
+ if(c){var v=c.getAttribute("data-c"),a3=lc();if(v==="add"){a3.push({n:document.getElementById("cn").value,s:Date.now()})}else if(v.indexOf("reset")===0){a3[+v.slice(5)].s=Date.now()}else{a3.splice(+v.slice(3),1)}sc(a3);contador();return}
+ var qk=e.target.closest("[data-qk]");
+ if(qk){qz={k:qk.getAttribute("data-qk"),i:0,n:0,risk:false};qask();return}
+ var qa=e.target.closest("[data-q]");
+ if(qa){if(qa.getAttribute("data-q")==="y"){qz.n++;if(qz.k==="emocional"&&qz.i===4)qz.risk=true}qz.i++;qask();return}
+ var sn=e.target.closest("[data-s]");
+ if(sn){playSnd(sn.getAttribute("data-s"));document.querySelectorAll("#snd button").forEach(function(x){x.setAttribute("aria-pressed",x===sn)});return}
+ if(e.target.closest("#ex")){sair();return}
+ var h=e.target.closest("[data-ch]");
+ if(h){var tg=h.getAttribute("data-ch");CH[tg]?chat(tg):go(tg);return}
+ var ax=e.target.closest("[data-ac]");
+ if(ax){var w=ax.getAttribute("data-ac");if(w==="inc")AX.fs=Math.min(26,AX.fs+2);else if(w==="dec")AX.fs=Math.max(16,AX.fs-2);else if(w==="rst"){AX.fs=18;AX.hc=false}else AX.hc=!AX.hc;axs();acess();return}
+ var b=e.target.closest("[data-k]");
+ if(b){var k=b.getAttribute("data-k");go(k);return}
+ if(e.target.closest("#sos"))crise();
+ if(e.target.closest("#tg")){var r=document.documentElement,c=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");r.setAttribute("data-theme",c==="dark"?"light":"dark")}
+});
+function av(s){return '<svg class="av" width="'+s+'" height="'+s+'" viewBox="0 0 100 100" role="img" aria-label="Nexa, guia virtual" style="flex:none"><defs><linearGradient id="nb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EDCEB"/><stop offset="1" stop-color="#7B61FF"/></linearGradient><linearGradient id="nl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2DD4A7"/><stop offset="1" stop-color="#9BE564"/></linearGradient></defs><circle cx="50" cy="52" r="46" fill="var(--accent)" opacity=".18"/><g class="spr"><path d="M50 30Q49 20 53 13" stroke="#2DD4A7" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="13" rx="9" ry="5" transform="rotate(-20 60 13)" fill="url(#nl)"/><ellipse cx="43" cy="19" rx="8" ry="4.5" transform="rotate(25 43 19)" fill="url(#nl)"/></g><ellipse cx="50" cy="60" rx="35" ry="31" fill="url(#nb)"/><ellipse cx="38" cy="45" rx="9" ry="4" transform="rotate(-25 38 45)" fill="#fff" opacity=".28"/><circle cx="30" cy="66" r="5.5" fill="#FF8FB8" opacity=".55"/><circle cx="70" cy="66" r="5.5" fill="#FF8FB8" opacity=".55"/><g class="eye"><ellipse cx="39" cy="58" rx="4.8" ry="6.5" fill="#12303A"/><circle cx="40.8" cy="55.5" r="1.8" fill="#fff"/></g><g class="eye"><ellipse cx="61" cy="58" rx="4.8" ry="6.5" fill="#12303A"/><circle cx="62.8" cy="55.5" r="1.8" fill="#fff"/></g><path class="mouth" d="M43 68Q50 75 57 68" stroke="#12303A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'}
+function intro(){
+ var t="Sou uma guia virtual, não uma pessoa nem uma profissional de saúde. Estou aqui para te ajudar a encontrar o caminho certo, sem julgamento. Nada do que você escolhe aqui é enviado para ninguém.";
+ show('<div class="intro"><div class="avfloat">'+av(120)+'</div><h1>Oi, eu sou a Nexa</h1><div class="bubble"><p class="sr">'+t+'</p><p id="tw" aria-hidden="true"></p></div><button class="btn" data-k="home" style="font-size:18px">Começar</button></div>');
+ var el=document.getElementById("tw"),i=0;
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=t;return}
+ var iv=setInterval(function(){var e=document.getElementById("tw");if(!e){clearInterval(iv);return}i++;e.textContent=t.slice(0,i);if(i>=t.length)clearInterval(iv)},24);
+}
+var escT=0;document.addEventListener("keydown",function(e){if(e.key==="Escape"){var t=Date.now();if(t-escT<800)sair();escT=t}});
+axl();visit();intro();
+</script>
+</body>
+<html>
